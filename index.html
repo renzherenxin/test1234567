@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub 汉化镜像</title>
+    <script>
+        (function() {
+            const translations = {
+                "Code": "代码",
+                "Issues": "问题",
+                "Pull requests": "合并请求",
+                "Actions": "工作流",
+                "Projects": "项目面板",
+                "Wiki": "维基文档",
+                "Security": "安全",
+                "Insights": "数据洞察",
+                "Settings": "设置",
+                "New repository": "新建仓库",
+                "Import repository": "导入仓库",
+                "Create a new repository": "创建新仓库",
+                "Repository name": "仓库名称",
+                "Description": "描述（可选）",
+                "Public": "公开仓库",
+                "Private": "私有仓库",
+                "Create repository": "创建仓库",
+                "Sign in": "登录",
+                "Sign up": "注册",
+                "Your profile": "个人主页",
+                "Your repositories": "我的仓库",
+                "Stars": "收藏",
+                "Fork": "复刻",
+                "Watch": "关注",
+                "Unwatch": "取消关注",
+                "Commits": "提交记录",
+                "Branches": "分支",
+                "Releases": "发布版本",
+                "Contributors": "贡献者"
+            };
+
+            function replaceText() {
+                const walker = document.createTreeWalker(
+                    document.body,
+                    NodeFilter.SHOW_TEXT,
+                    {
+                        acceptNode: function(node) {
+                            return NodeFilter.FILTER_ACCEPT;
+                        }
+                    },
+                    false
+                );
+
+                let node;
+                while (node = walker.nextNode()) {
+                    let text = node.textContent;
+                    for (const [en, cn] of Object.entries(translations)) {
+                        if (text.includes(en)) {
+                            text = text.replace(new RegExp(en, 'g'), cn);
+                        }
+                    }
+                    node.textContent = text;
+                }
+            }
+
+            window.addEventListener('load', replaceText);
+            const observer = new MutationObserver(replaceText);
+            observer.observe(document.body, { childList: true, subtree: true });
+        })();
+    </script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        #github-frame {
+            width: 100vw;
+            height: 100vh;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <iframe id="github-frame" src="https://github.com"></iframe>
+</body>
+</html>
